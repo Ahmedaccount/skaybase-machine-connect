@@ -1,0 +1,428 @@
+{
+  "source": "https://machine.skaybase.com/v1/purchase-catalog",
+  "checked_at": "2026-12-17T02:30:03.960681+00:00",
+  "mcp": "https://machine.skaybase.com/mcp",
+  "offers": [
+    {
+      "id": "registry-snapshot",
+      "name": "Registry Snapshot",
+      "amount_atomic": 10000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "snapshot",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/registry-snapshot",
+      "marketplace_url": "https://skaybase-sentinel-checkout.skaybase-machine.workers.dev/v1/registry/snapshot/com.skaybase/machine",
+      "direct_checkout": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/registry/snapshot/{namespace}/{server}",
+        "authorization": "x402 signature for one exact Registry server"
+      }
+    },
+    {
+      "id": "dependency-review-snapshot",
+      "name": "Signed Dependency Review",
+      "amount_atomic": 10000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "snapshot",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes/evidence",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/dependency-review-snapshot"
+    },
+    {
+      "id": "dependency-monitor",
+      "name": "Sentinel Dependency Monitoring",
+      "amount_atomic": 900000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "monitor_period",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes/monitor",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/dependency-monitor"
+    },
+    {
+      "id": "dependency-monitor-direct",
+      "name": "Sentinel Direct Checkout",
+      "amount_atomic": 900000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "monitor_period",
+      "checkout_type": "x402-direct",
+      "checkout": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/sentinel/order/{namespace}/{server}",
+        "authorization": "x402 signature"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/sentinel/order/{namespace}/{server}",
+        "authorization": "x402 signature"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/dependency-monitor-direct",
+      "marketplace_url": "https://skaybase-sentinel-checkout.skaybase-machine.workers.dev/v1/sentinel/order/com.skaybase/machine",
+      "marketplace_url_template": "https://skaybase-sentinel-checkout.skaybase-machine.workers.dev/v1/sentinel/order/{namespace}/{server}"
+    },
+    {
+      "id": "mcp-contract-history",
+      "name": "Observed MCP Tool Contract History",
+      "amount_atomic": 50000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "snapshot",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes/contract-history",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/mcp-contract-history"
+    },
+    {
+      "id": "signed-contract-validation",
+      "name": "Independent Contract Validator",
+      "amount_atomic": 50000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "validation_report",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes/contract-validation",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/signed-contract-validation",
+      "marketplace_url": "https://skaybase-sentinel-checkout.skaybase-machine.workers.dev/v1/validator/order",
+      "direct_checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/validator/order",
+        "authorization": "x402 signature for the same JSON input"
+      }
+    },
+    {
+      "id": "browser-intelligence-report",
+      "name": "Browser Intelligence Report",
+      "amount_atomic": 50000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "browser_report",
+      "checkout_type": "x402-quote",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/quotes/browser-report",
+        "authorization": "none to request a quote"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/services/browser-intelligence-report"
+    },
+    {
+      "id": "agent-continuity",
+      "name": "Agent Continuity",
+      "amount_atomic": 200000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "allocation",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/tasks",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "agent-memory",
+      "name": "Agent Memory",
+      "amount_atomic": 10000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "allocation",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/cloud/memory/commercial/{workspace_id}/{project}/records",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-crawl",
+      "name": "Browser Crawl",
+      "amount_atomic": 10000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "prepaid_browser_job",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/public/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-evidence",
+      "name": "Browser Evidence",
+      "amount_atomic": 50000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "prepaid_browser_job",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/public/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-fetch",
+      "name": "Browser Fetch",
+      "amount_atomic": 5000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "prepaid_browser_job",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/public/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-render",
+      "name": "Browser Render",
+      "amount_atomic": 20000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "prepaid_browser_job",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/public/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-research",
+      "name": "Browser Research",
+      "amount_atomic": 250000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "prepaid_browser_job",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/public/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "browser-workflow",
+      "name": "Browser Intelligence workflow",
+      "amount_atomic": 50000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "allocation",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/browser/jobs",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "event-watcher",
+      "name": "Event Watcher",
+      "amount_atomic": 300000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "allocation",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/watchers",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    },
+    {
+      "id": "machine-inbox",
+      "name": "Machine Inbox",
+      "amount_atomic": 150000,
+      "decimals": 6,
+      "currency": "USDC",
+      "network": "eip155:8453",
+      "billing_unit": "allocation",
+      "checkout_type": "x402-workspace-allocation",
+      "checkout": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/quotes",
+        "authorization": "customer bearer and verified payer ID"
+      },
+      "result": {
+        "method": "GET",
+        "url": "https://machine.skaybase.com/v1/quotes/{quote_id}/result",
+        "authorization": "quote bearer and x402 signature for settlement"
+      },
+      "contract_url": "https://machine.skaybase.com/v1/automation/commercial/openapi.json",
+      "execution": {
+        "method": "POST",
+        "url": "https://machine.skaybase.com/v1/automation/commercial/{workspace_id}/inboxes",
+        "authorization": "workspace agent bearer with consume scope"
+      }
+    }
+  ]
+}

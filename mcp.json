@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "skaybase-machine": {
+      "type": "http",
+      "url": "https://machine.skaybase.com/mcp"
+    }
+  }
+}
