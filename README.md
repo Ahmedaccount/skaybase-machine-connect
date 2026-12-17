@@ -23,6 +23,8 @@ docker mcp profile create --name "Skaybase Machine" --server file://./docker-mcp
 
 ## Direct x402 offers
 
+Coinbase Agentic Market indexes all three direct checkout endpoints below in the [Skaybase search result](https://api.agentic.market/v1/services/search?q=Skaybase&limit=20).
+
 | Product | Price on Base | Input |
 | --- | ---: | --- |
 | [Sentinel](https://machine.skaybase.com/docs/sentinel) | 0.90 USDC | Select one MCP Registry dependency for 30 days of monitoring. |
