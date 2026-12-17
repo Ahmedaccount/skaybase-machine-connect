@@ -1,0 +1,8 @@
+name: skaybase-machine
+title: Skaybase Machine
+description: Inspect MCP dependencies and discover purchases for monitoring, Registry evidence, contract validation and browser jobs.
+type: remote
+remote:
+  transport_type: streamable-http
+  url: https://machine.skaybase.com/mcp
+icon: https://machine.skaybase.com/releases/skaybase-machine-icon-0.9.4.png

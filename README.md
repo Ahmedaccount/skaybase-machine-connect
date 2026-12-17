@@ -11,6 +11,16 @@ Skaybase Machine provides MCP dependency monitoring, signed Registry and JSON Sc
 
 Add `https://machine.skaybase.com/mcp` as a remote Streamable HTTP MCP server. VS Code supports the included [MCP configuration](mcp.json) as `.vscode/mcp.json`. Call `get_purchase_catalog` to match products and input requirements against the task. Prices and availability can change, so read the live catalog before authorizing a payment.
 
+### Docker MCP Toolkit
+
+Save [docker-mcp.yaml](docker-mcp.yaml) locally and create a Toolkit profile from that directory.
+
+```bash
+docker mcp profile create --name "Skaybase Machine" --server file://./docker-mcp.yaml
+```
+
+[Docker profile reference](https://github.com/docker/mcp-gateway/blob/main/docs/profiles.md)
+
 ## Direct x402 offers
 
 | Product | Price on Base | Input |
