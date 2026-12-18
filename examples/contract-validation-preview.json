@@ -1,0 +1,121 @@
+{
+  "format": "skaybase-contract-validation-preview-1",
+  "capability": "signed-contract-validation",
+  "title": "Will removing a JSON response field break your integration?",
+  "source": "https://developers.hubspot.com/changelog/remove-sunset-crm-object-properties-from-the-api",
+  "scope": "A real announced property removal illustrated with synthetic contracts. No live provider request was made.",
+  "access": {
+    "wallet_required": false,
+    "charges": false
+  },
+  "cases": [
+    {
+      "id": "legacy-consumer",
+      "request": {
+        "before": {
+          "type": "object",
+          "required": [
+            "properties"
+          ],
+          "properties": {
+            "properties": {
+              "type": "object",
+              "properties": {
+                "hs_lead_title": {
+                  "type": "string",
+                  "const": "Demo lead"
+                }
+              },
+              "required": [
+                "hs_lead_title"
+              ]
+            }
+          }
+        },
+        "after": {
+          "type": "object",
+          "required": [
+            "properties"
+          ],
+          "properties": {
+            "properties": {
+              "type": "object",
+              "properties": {
+                "hs_lead_name": {
+                  "type": "string",
+                  "const": "Demo lead"
+                }
+              },
+              "required": [
+                "hs_lead_name"
+              ]
+            }
+          }
+        },
+        "direction": "output",
+        "include_counterexample": true
+      },
+      "expected": {
+        "classification": "proven_incompatibility",
+        "direction": "output",
+        "counterexample": {
+          "properties": {
+            "hs_lead_name": "Demo lead"
+          }
+        }
+      }
+    },
+    {
+      "id": "updated-consumer",
+      "request": {
+        "before": {
+          "type": "object",
+          "required": [
+            "properties"
+          ],
+          "properties": {
+            "properties": {
+              "type": "object",
+              "properties": {
+                "hs_lead_name": {
+                  "type": "string",
+                  "const": "Demo lead"
+                }
+              },
+              "required": [
+                "hs_lead_name"
+              ]
+            }
+          }
+        },
+        "after": {
+          "type": "object",
+          "required": [
+            "properties"
+          ],
+          "properties": {
+            "properties": {
+              "type": "object",
+              "properties": {
+                "hs_lead_name": {
+                  "type": "string",
+                  "const": "Demo lead"
+                }
+              },
+              "required": [
+                "hs_lead_name"
+              ]
+            }
+          }
+        },
+        "direction": "output",
+        "include_counterexample": true
+      },
+      "expected": {
+        "classification": "proven_within_scope",
+        "direction": "output",
+        "counterexample": null
+      }
+    }
+  ]
+}

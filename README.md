@@ -11,6 +11,24 @@ Skaybase Machine provides MCP dependency monitoring, signed Registry and JSON Sc
 
 Add `https://machine.skaybase.com/mcp` as a remote Streamable HTTP MCP server. VS Code supports the included [MCP configuration](mcp.json) as `.vscode/mcp.json`. Call `get_purchase_catalog` to match products and input requirements against the task. Prices and availability can change, so read the live catalog before authorizing a payment.
 
+### Check whether a JSON response change breaks an integration
+
+[Download two free JSON Schema test cases](examples/contract-validation-preview.json).
+A published HubSpot change motivates the examples. The first models a response
+that breaks a legacy consumer. The second models the consumer after migration.
+Both use synthetic inputs and include the expected result.
+
+Use the [live buyer guide](https://machine.skaybase.com/v1/buyer-guide) to find
+`signed-contract-validation`. Send a case's `request` as JSON to the advertised
+POST endpoint without a payment signature to inspect the exact price. A buyer
+can use an x402 client to sign the quoted terms within their authorized budget.
+For HTTP 202, follow the returned result path on the same origin with the private
+bearer and honor Retry-After. Verify the signed receipt and result when ready.
+
+Reuse the original bearer to retrieve an existing order. For a different
+release, obtain a fresh quote for the new inputs and authorize it separately.
+[Validator documentation](https://machine.skaybase.com/docs/contract-validator)
+
 ### Docker MCP Toolkit
 
 Save [docker-mcp.yaml](docker-mcp.yaml) locally and create a Toolkit profile from that directory.
@@ -23,7 +41,7 @@ docker mcp profile create --name "Skaybase Machine" --server file://./docker-mcp
 
 ## Direct x402 offers
 
-Coinbase Agentic Market indexes all three direct checkout endpoints below in the [Skaybase search result](https://api.agentic.market/v1/services/search?q=Skaybase&limit=20).
+Three of the offers available through the [live purchase catalog](https://machine.skaybase.com/v1/purchase-catalog) are highlighted below.
 
 | Product | Price on Base | Input |
 | --- | ---: | --- |
